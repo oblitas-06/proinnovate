@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProInnóvate 2026 – Tu Ruta al Fondo</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f7f5;
+    --bg3: #f0efe9;
+    --accent: #1a1a1a;
+    --accent2: #111111;
+    --mid: #555555;
+    --muted: #999999;
+    --border: #e5e5e0;
+    --border2: #d0cfca;
+    --ink: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 56px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-weight: 800; font-size: 12px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent2);
+  }
+  .nav-badge {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    background: var(--accent2); color: #fff;
+    padding: 6px 16px; border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    padding: 140px 56px 80px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--border2);
+    padding: 7px 16px; border-radius: 2px; margin-bottom: 40px;
+    font-weight: 600;
+  }
+  .hero-tag span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-size: clamp(42px, 6.5vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 780px;
+    margin-bottom: 28px;
+    color: var(--accent2);
+  }
+  h1 em {
+    font-style: normal;
+    border-bottom: 3px solid var(--accent2);
+    padding-bottom: 2px;
+  }
+  .hero-sub {
+    max-width: 480px;
+    color: var(--mid);
+    font-size: 15px;
+    margin-bottom: 48px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent2); color: #fff;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 15px 32px; border-radius: 2px;
+    border: 1px solid var(--accent2); cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--accent2);
+    font-family: 'Montserrat', sans-serif; font-weight: 600;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 15px 32px; border-radius: 2px;
+    border: 1px solid var(--border2); cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent2); transform: translateY(-1px); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .stat {
+    padding: 36px 48px; border-right: 1px solid var(--border);
+    text-align: left;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: 36px; font-weight: 900; letter-spacing: -0.03em;
+    color: var(--accent2); margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+
+  /* ── SECTION ── */
+  .section-wrap { padding: 96px 56px; max-width: 1140px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px; font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--border2); }
+  h2 {
+    font-size: clamp(26px, 3vw, 40px); font-weight: 900;
+    line-height: 1.1; letter-spacing: -0.025em;
+    color: var(--accent2); margin-bottom: 14px;
+  }
+  h2 em { font-style: normal; border-bottom: 2px solid var(--accent2); padding-bottom: 1px; }
+  .section-desc {
+    color: var(--mid); font-size: 14px; max-width: 500px;
+    margin-bottom: 52px; font-weight: 400; line-height: 1.75;
+  }
+
+  /* ── FONDOS ── */
+  .funds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .fund-card {
+    background: var(--bg); padding: 44px 40px;
+    transition: background 0.25s;
+  }
+  .fund-card:hover { background: var(--bg2); }
+  .fund-level {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fund-level::before { content: ''; display: inline-block; width: 8px; height: 8px; border: 1.5px solid var(--border2); border-radius: 50%; }
+  .fund-card.featured .fund-level::before { background: var(--accent2); border-color: var(--accent2); }
+  .fund-name { font-size: 18px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; color: var(--accent2); }
+  .fund-amount { font-size: 44px; font-weight: 900; letter-spacing: -0.03em; color: var(--accent2); margin-bottom: 4px; }
+  .fund-amount-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 22px; }
+  .fund-divider { height: 1px; background: var(--border); margin-bottom: 22px; }
+  .fund-desc { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 20px; }
+  .fund-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fund-tag {
+    font-size: 10px; color: var(--muted); font-weight: 600;
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 2px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap { position: relative; padding-left: 28px; }
+  .roadmap-line {
+    position: absolute; left: 11px; top: 24px; bottom: 24px; width: 1px;
+    background: var(--border2);
+  }
+  .roadmap-step {
+    display: flex; gap: 28px;
+    opacity: 0; animation: fadeIn 0.45s forwards;
+    position: relative;
+  }
+  .roadmap-step:nth-child(2) { animation-delay: 0.08s; }
+  .roadmap-step:nth-child(3) { animation-delay: 0.16s; }
+  .roadmap-step:nth-child(4) { animation-delay: 0.24s; }
+  .roadmap-step:nth-child(5) { animation-delay: 0.32s; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .step-dot {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1; margin-top: 2px;
+  }
+  .step-dot.active { background: var(--accent2); border-color: var(--accent2); }
+  .step-dot.active::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  .step-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--border2); }
+  .step-body {
+    flex: 1;
+    padding: 0 0 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .roadmap-step:last-child .step-body { border-bottom: none; padding-bottom: 0; }
+  .step-phase {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px; font-weight: 700;
+  }
+  .step-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; color: var(--accent2); }
+  .step-desc { font-size: 13px; color: var(--mid); line-height: 1.75; }
+  .step-badge {
+    display: inline-block; margin-top: 14px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--bg3); color: var(--mid);
+    border: 1px solid var(--border); padding: 5px 12px; border-radius: 2px;
+  }
+
+  /* ── REGIONES ── */
+  .regions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; }
+  .region-card {
+    background: var(--bg); padding: 28px 20px; text-align: center;
+    transition: background 0.2s;
+  }
+  .region-card:hover { background: var(--bg2); }
+  .region-icon { font-size: 20px; margin-bottom: 10px; }
+  .region-name { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent2); }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: var(--accent2);
+    text-align: center; padding: 100px 56px;
+  }
+  .cta-section h2 {
+    font-size: clamp(30px, 4.5vw, 56px); font-weight: 900;
+    letter-spacing: -0.03em; color: #fff; max-width: 600px; margin: 0 auto 16px;
+    border: none;
+  }
+  .cta-section h2 em { font-style: normal; border-bottom: 2px solid rgba(255,255,255,0.35); padding-bottom: 2px; }
+  .cta-section p { color: rgba(255,255,255,0.5); font-size: 14px; max-width: 400px; margin: 0 auto 44px; font-weight: 400; line-height: 1.75; }
+  .cta-deadline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.55);
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+    padding: 8px 20px; border-radius: 2px; margin-bottom: 36px;
+  }
+  .btn-white {
+    background: #fff; color: var(--accent2);
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 16px 40px; border-radius: 2px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-white:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg);
+  }
+  .footer-brand { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); }
+  .footer-note { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+
+
+  /* ── ALLY CARDS ── */
+  .incub-allies-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-top: 36px; margin-bottom: 16px;
+  }
+  .incub-allies { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .ally-card {
+    background: var(--bg); padding: 24px 20px;
+    transition: background 0.2s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .ally-card:hover { background: var(--bg2); }
+  .ally-name { font-size: 13px; font-weight: 800; color: var(--accent2); letter-spacing: -0.01em; }
+  .ally-inst { font-size: 11px; color: var(--mid); font-weight: 400; line-height: 1.4; margin-top: 2px; flex: 1; }
+  .ally-tag {
+    margin-top: 12px; display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--border); padding: 3px 10px; border-radius: 2px;
+    align-self: flex-start;
+  }
+  @media (max-width: 700px) {
+    .incub-allies { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── EQUIPO ── */
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); align-items: start; }
+  .team-card { background: var(--bg); display: flex; flex-direction: column; transition: background 0.25s; }
+  .team-card:hover { background: var(--bg2); }
+  .team-photo-wrap {
+    width: 100%; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: #f0efe9;
+  }
+  .team-photo { width: 100%; height: auto; display: block; }
+  .team-info { padding: 36px 40px 44px; }
+  .team-name { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--accent2); margin-bottom: 4px; }
+  .team-role { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 20px; }
+  .team-divider { height: 1px; background: var(--border); margin-bottom: 18px; }
+  .team-bio { font-size: 13px; color: var(--mid); line-height: 1.8; margin-bottom: 20px; }
+  .team-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .team-tag {
+    font-size: 10px; color: var(--muted); font-weight: 600;
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 2px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ── INCUBADORA ── */
+  .incub-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 32px; }
+  .incub-stat { background: var(--bg); padding: 40px 32px; }
+  .incub-num { font-size: 48px; font-weight: 900; letter-spacing: -0.03em; color: var(--accent2); margin-bottom: 10px; }
+  .incub-label { font-size: 13px; color: var(--mid); line-height: 1.7; font-weight: 400; }
+  .incub-banner {
+    border: 1px solid var(--border2); border-radius: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--bg);
+  }
+  .incub-banner-left { padding: 40px 40px; border-right: 1px solid var(--border); }
+  .incub-banner-right { padding: 40px 40px; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+  .incub-banner-title { font-size: 15px; font-weight: 800; color: var(--accent2); margin-bottom: 14px; letter-spacing: -0.01em; }
+  .incub-banner-desc { font-size: 13px; color: var(--mid); line-height: 1.8; }
+  .incub-proof { font-size: 12px; font-weight: 600; color: var(--accent2); padding: 12px 16px; border: 1px solid var(--border); margin-bottom: 0; background: var(--bg2); letter-spacing: 0.01em; }
+  .incub-proof.highlight-proof { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .incub-arrow { font-size: 16px; color: var(--muted); text-align: center; padding: 4px 0; }
+  @media (max-width: 700px) {
+    .incub-grid { grid-template-columns: 1fr; }
+    .incub-banner { grid-template-columns: 1fr; }
+    .incub-banner-left { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  @media (max-width: 700px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
+  hr.full-divider { border: none; border-top: 1px solid var(--border); }
+
+  @media (max-width: 700px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .section-wrap { padding: 64px 24px; }
+    .funds-grid { grid-template-columns: 1fr; }
+    .regions-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 24px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Acompañamiento × ProInnóvate 2026</div>
+  <div class="nav-badge">Cierre 19 mayo 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><span></span> Fondos no reembolsables · Estado peruano</div>
+  <h1>Tu startup puede ganar<br>hasta <em>S/ 150,000</em><br>sin devolver un sol.</h1>
+  <p class="hero-sub">ProInnóvate 2026 – Concursos Regionales financia startups en 7 regiones del Perú. Te acompañamos de inicio a cierre para maximizar tus probabilidades.</p>
+  <div class="hero-cta">
+    <a href="#roadmap" class="btn-primary">Ver la ruta →</a>
+    <a href="#fondos" class="btn-secondary">Ver fondos</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">S/ 150K</div>
+    <div class="stat-label">Fondo máximo disponible</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Regiones participantes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">19 May</div>
+    <div class="stat-label">Cierre de convocatoria</div>
+  </div>
+</div>
+
+<!-- FONDOS -->
+<div class="section-wrap" id="fondos">
+  <div class="section-label">Los fondos</div>
+  <h2>Elige tu <em>categoría</em></h2>
+  <p class="section-desc">Financiamiento no reembolsable para dos etapas de startup. Tú decides en cuál encajas.</p>
+  <div class="funds-grid">
+    <div class="fund-card">
+      <div class="fund-level">Nivel 1 · Etapa temprana</div>
+      <div class="fund-name">Emprendimientos Innovadores</div>
+      <div class="fund-amount">S/ 67,000</div>
+      <div class="fund-amount-label">Hasta este monto · No reembolsable</div>
+      <div class="fund-divider"></div>
+      <div class="fund-desc">Startups con MVP o prototipo funcional que buscan validar su propuesta en el mercado y fortalecer su modelo de negocio. Ideal si estás en fases tempranas.</div>
+      <div class="fund-tag-list">
+        <span class="fund-tag">MVP / Prototipo</span>
+        <span class="fund-tag">Validación</span>
+        <span class="fund-tag">Etapa temprana</span>
+      </div>
+    </div>
+    <div class="fund-card featured">
+      <div class="fund-level">Nivel 2 · Con tracción</div>
+      <div class="fund-name">Emprendimientos Dinámicos</div>
+      <div class="fund-amount">S/ 150,000</div>
+      <div class="fund-amount-label">Hasta este monto + acompañamiento técnico</div>
+      <div class="fund-divider"></div>
+      <div class="fund-desc">Startups con 1 a 5 años de operación y ventas entre S/ 120,000 y S/ 1,200,000 anuales. El fondo más grande, diseñado para escalar empresas con tracción comprobada.</div>
+      <div class="fund-tag-list">
+        <span class="fund-tag">1–5 años</span>
+        <span class="fund-tag">Ventas S/120K–S/1.2M</span>
+        <span class="fund-tag">Escalamiento</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- REGIONES -->
+<div class="section-wrap">
+  <div class="section-label">Cobertura geográfica</div>
+  <h2>¿Tu región <em>califica</em>?</h2>
+  <p class="section-desc">El fondo cubre exactamente estas 7 regiones. Si tu startup opera aquí, puedes postular.</p>
+  <div class="regions-grid">
+    <div class="region-card"><div class="region-icon">🏔️</div><div class="region-name">Arequipa</div></div>
+    <div class="region-card"><div class="region-icon">🏛️</div><div class="region-name">Cusco</div></div>
+    <div class="region-card"><div class="region-icon">🌊</div><div class="region-name">Ica</div></div>
+    <div class="region-card"><div class="region-icon">🌾</div><div class="region-name">La Libertad</div></div>
+    <div class="region-card"><div class="region-icon">☀️</div><div class="region-name">Piura</div></div>
+    <div class="region-card"><div class="region-icon">🌿</div><div class="region-name">San Martín</div></div>
+    <div class="region-card"><div class="region-icon">🏜️</div><div class="region-name">Tacna</div></div>
+    <div class="region-card" style="opacity:0.3;">
+      <div class="region-icon">📍</div><div class="region-name">¿La tuya?</div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ROADMAP -->
+<div class="section-wrap" id="roadmap">
+  <div class="section-label">Cómo funciona</div>
+  <h2>Tu ruta al <em>fondo</em></h2>
+  <p class="section-desc">5 pasos desde que nos contactas hasta que tienes el dinero en tu cuenta.</p>
+  <div class="roadmap">
+    <div class="roadmap-line"></div>
+
+    <div class="roadmap-step">
+      <div class="step-dot active"></div>
+      <div class="step-body">
+        <div class="step-phase">Día 1</div>
+        <div class="step-title">Diagnóstico inicial</div>
+        <div class="step-desc">Evaluamos si tu startup califica: región, etapa, modelo de negocio y potencial de innovación. Te decimos sin rodeos si tienes chances reales antes de comprometer tiempo o recursos.</div>
+        <span class="step-badge">Incluido en el servicio</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-dot"></div>
+      <div class="step-body">
+        <div class="step-phase">Semana 1</div>
+        <div class="step-title">Construcción del pitch técnico</div>
+        <div class="step-desc">Trabajamos contigo el formulario de postulación, plan de negocio, descripción de innovación y métricas clave. Lo que ProInnóvate necesita ver para aprobar.</div>
+        <span class="step-badge">Acompañamiento directo</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-dot"></div>
+      <div class="step-body">
+        <div class="step-phase">Semana 2</div>
+        <div class="step-title">Revisión y ajuste de postulación</div>
+        <div class="step-desc">Refinamos cada sección del formulario oficial. Alineamos la propuesta a los criterios de evaluación del concurso para maximizar el puntaje.</div>
+        <span class="step-badge">Revisión iterativa</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-dot"></div>
+      <div class="step-body">
+        <div class="step-phase">Antes del 19 de mayo</div>
+        <div class="step-title">Envío oficial al sistema ProInnóvate</div>
+        <div class="step-desc">Subimos tu postulación al Sistema en Línea de ProInnóvate con toda la documentación en regla. Sin errores, sin omisiones, antes del plazo.</div>
+        <span class="step-badge">Cierre: 19 mayo 2026</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="step-dot"></div>
+      <div class="step-body">
+        <div class="step-phase">Post-cierre</div>
+        <div class="step-title">Seguimiento de resultados</div>
+        <div class="step-desc">Te acompañamos en el seguimiento del proceso de evaluación y respondemos ante cualquier consulta o requerimiento adicional de ProInnóvate.</div>
+        <span class="step-badge">Hasta resultados</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<hr class="full-divider">
+
+<hr class="full-divider">
+
+<!-- INCUBADORA -->
+<div class="section-wrap" id="incubadora" style="background:var(--bg2);max-width:100%;padding:96px 0;">
+  <div style="max-width:1140px;margin:0 auto;padding:0 56px;">
+    <div class="section-label">Valor agregado exclusivo</div>
+    <h2>Postula con una <em>Incubadora Certificada</em></h2>
+    <p class="section-desc" style="max-width:580px;">No solo te ayudamos a llenar formularios. Te conectamos con una incubadora oficialmente reconocida por ProInnóvate — y eso cambia todo.</p>
+
+    <div class="incub-grid">
+      <div class="incub-stat">
+        <div class="incub-num">2×</div>
+        <div class="incub-label">Más probabilidades de ganar al postular con incubadora vs. sin ella</div>
+      </div>
+      <div class="incub-stat">
+        <div class="incub-num">✓</div>
+        <div class="incub-label">La incubadora evalúa y valida tu proyecto antes de que llegue al jurado de ProInnóvate</div>
+      </div>
+      <div class="incub-stat">
+        <div class="incub-num">→</div>
+        <div class="incub-label">Acceso a red de mentores, recursos técnicos y aval institucional en tu región</div>
+      </div>
+    </div>
+
+    <div class="incub-banner">
+      <div class="incub-banner-left">
+        <div class="incub-banner-title">¿Cómo funciona?</div>
+        <p class="incub-banner-desc">Te conectamos con nuestra red de incubadoras certificadas aliadas. Ellas revisan tu proyecto, dan feedback técnico y respaldan tu postulación oficialmente ante ProInnóvate. Llegas con más credibilidad, mejor expediente y mayor puntaje.</p>
+      </div>
+      <div class="incub-banner-right">
+        <div class="incub-proof">Incubadora certificada por ProInnóvate en tu región</div>
+        <div class="incub-arrow">↓</div>
+        <div class="incub-proof">Evaluación y validación técnica de tu proyecto</div>
+        <div class="incub-arrow">↓</div>
+        <div class="incub-proof highlight-proof">Postulación con aval institucional · Doble probabilidad de ganar</div>
+      </div>
+    </div>
+
+    <div class="incub-allies-label">Nuestra red de incubadoras aliadas certificadas</div>
+    <div class="incub-allies">
+      <div class="ally-card">
+        <div class="ally-name">USIL Ventures</div>
+        <div class="ally-inst">Universidad San Ignacio de Loyola</div>
+        <div class="ally-tag">Lima</div>
+      </div>
+      <div class="ally-card">
+        <div class="ally-name">Idealab</div>
+        <div class="ally-inst">Incubadora de Negocios</div>
+        <div class="ally-tag">Red nacional</div>
+      </div>
+      <div class="ally-card">
+        <div class="ally-name">UCSP Innova</div>
+        <div class="ally-inst">Universidad Católica San Pablo</div>
+        <div class="ally-tag">Arequipa</div>
+      </div>
+      <div class="ally-card">
+        <div class="ally-name">JAKU Emprende</div>
+        <div class="ally-inst">Universidad Nacional de San Agustín</div>
+        <div class="ally-tag">Arequipa</div>
+      </div>
+      <div class="ally-card">
+        <div class="ally-name">Hub de Ica</div>
+        <div class="ally-inst">TecnológICA · Cámara de Comercio</div>
+        <div class="ally-tag">Ica</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div class="cta-deadline">⏳ La convocatoria cierra el 19 de mayo de 2026</div>
+  <h2>El fondo existe.<br><em>El cupo también.</em></h2>
+  <p>Ya ganamos un fondo ProInnóvate. Sabemos exactamente cómo funciona el proceso. Ahora te toca a ti.</p>
+  <a href="#" class="btn-white">Quiero postular → Contáctanos</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Acompañamiento · ProInnóvate 2026</div>
+  <div class="footer-note">Fondo no reembolsable · Ministerio de la Producción · Programa InnovaSuyu</div>
+</footer>
+
+</body>
+</html>
